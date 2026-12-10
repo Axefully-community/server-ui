@@ -1,0 +1,191 @@
+Update 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF‑8">
+<meta name="viewport" content="width=device‑width, initial‑scale=1.0">
+<title>HUD PUBG STYLE</title>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+body{
+    width:100vw;
+    height:100vh;
+    overflow:hidden;
+    background:transparent;
+    pointer-events:none;
+    font-family:sans-serif;
+}
+
+.serverName{
+    position:fixed;
+    top:18px;
+    left:50%;
+    transform:translateX(-50%);
+    text-align:center;
+    text-shadow:3px 3px 4px rgba(0,0,0,0.9);
+}
+.axeText{
+    font-size:32px;
+    font-weight:bold;
+    color:#ffd700;
+}
+.pvpText{
+    font-size:16px;
+    color:white;
+    margin-top:-4px;
+}
+
+.pubgBox{
+    position:fixed;
+    bottom:30px;
+    left:50%;
+    transform:translateX(-50%);
+    display:flex;
+    flex-direction:column;
+    gap:3px;
+}
+.wrapperBar{
+    position:relative;
+    width:260px;
+    padding-left:24px;
+}
+.iconKiri{
+    position:absolute;
+    left:0px;
+    top:50%;
+    transform:translateY(-50%);
+    color:white;
+    font-size:14px;
+    text-shadow:2px 2px 3px rgba(0,0,0,0.9);
+}
+.pubgBarArmor{
+    width:100%;
+    height:12px;
+    background:rgba(20,20,20,0.75);
+    border:2px solid rgba(255,255,255,0.35);
+    border-radius:5px;
+    overflow:hidden;
+}
+.pubgBarDarah{
+    width:100%;
+    height:20px;
+    background:rgba(20,20,20,0.75);
+    border:2px solid rgba(255,255,255,0.35);
+    border-radius:5px;
+    overflow:hidden;
+}
+.pubgDarah{
+    height:100%;
+    background:linear-gradient(90deg,#ff2222,#ff6666);
+    width:100%;
+    transition:width 0.35s ease;
+}
+.pubgArmor{
+    height:100%;
+    background:linear-gradient(90deg,#2288ff,#66bbff);
+    width:100%;
+    transition:width 0.35s ease;
+}
+.persenDiDalam{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    color:white;
+    font-size:11px;
+    font-weight:bold;
+    text-shadow:1px 1px 2px rgba(0,0,0,0.9);
+}
+</style>
+</head>
+<body>
+
+<div class="serverName" id="boxServerName">
+    <div class="axeText">AXE</div>
+    <div class="pvpText">PvP</div>
+</div>
+
+<div class="pubgBox" id="boxHUDDarahArmor">
+    <div class="wrapperBar">
+        <div class="iconKiri">🛡️</div>
+        <div class="pubgBarArmor">
+            <div class="pubgArmor" id="armorBar"></div>
+        </div>
+        <div class="persenDiDalam" id="persenArmor">100%</div>
+    </div>
+
+    <div class="wrapperBar">
+        <div class="iconKiri">❤️</div>
+        <div class="pubgBarDarah">
+            <div class="pubgDarah" id="darahBar"></div>
+        </div>
+        <div class="persenDiDalam" id="persenDarah">100%</div>
+    </div>
+</div>
+
+<script>
+// UPDATE DARAH & ARMOR
+function UpdateDarah(darah){
+    var lebarDarah = Math.min(darah, 100);
+    document.getElementById("darahBar").style.width = lebarDarah + "%";
+    document.getElementById("persenDarah").innerText = Math.floor(lebarDarah) + "%";
+}
+
+function UpdateArmor(armor){
+    var lebarArmor = Math.min((armor / 120) * 100, 100);
+    document.getElementById("armorBar").style.width = lebarArmor + "%";
+    document.getElementById("persenArmor").innerText = Math.floor(armor) + "%";
+}
+
+// SHOW / HIDE DARAH & ARMOR
+function ShowHUD(){
+    document.getElementById("boxHUDDarahArmor").style.display = "flex";
+}
+function HideHUD(){
+    document.getElementById("boxHUDDarahArmor").style.display = "none";
+}
+
+// SHOW / HIDE SERVER NAME (TERPISAH!)
+function ShowServerName(){
+    document.getElementById("boxServerName").style.display = "block";
+}
+function HideServerName(){
+    document.getElementById("boxServerName").style.display = "none";
+}
+
+// PREVIEW DI CHROME
+if(typeof cef === "undefined"){
+    UpdateDarah(72);
+    UpdateArmor(110);
+}
+
+// TERIMA DARI PAWN
+if(typeof cef !== "undefined"){
+    cef.on("UpdateDarah", (darah)=>{
+        UpdateDarah(darah);
+    });
+    cef.on("UpdateArmor", (armor)=>{
+        UpdateArmor(armor);
+    });
+
+    cef.on("ShowHUD", ()=>{
+        ShowHUD();
+    });
+    cef.on("HideHUD", ()=>{
+        HideHUD();
+    });
+
+    cef.on("ShowServerName", ()=>{
+        ShowServerName();
+    });
+    cef.on("HideServerName", ()=>{
+        HideServerName();
+    });
+}
+</script>
+</body>
+</html>
